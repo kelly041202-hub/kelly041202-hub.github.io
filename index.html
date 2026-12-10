@@ -1,0 +1,2177 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>아이 ☆ 라뷰(Ai☆Lavyu).exe - 나무위키</title>
+
+<style>
+
+/* =====================================
+   기본 설정
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f5f6f7;
+    color: #373a3c;
+    font-family: Arial, "Malgun Gothic", sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    color: #0275d8;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+
+/* =====================================
+   상단 네비게이션
+===================================== */
+
+.topbar {
+    height: 52px;
+    background: white;
+    border-bottom: 1px solid #ddd;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 calc((100% - 1100px) / 2);
+
+    gap: 20px;
+
+    position: sticky;
+    top: 0;
+
+    z-index: 100;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #008275;
+
+    white-space: nowrap;
+}
+
+.logo span {
+    color: #333;
+}
+
+.search-area {
+    display: flex;
+    flex: 1;
+    max-width: 450px;
+}
+
+.search {
+    width: 100%;
+    height: 32px;
+
+    border: 1px solid #bbb;
+    padding: 5px 10px;
+
+    font-size: 13px;
+}
+
+.search-button {
+    background: #008275;
+    color: white;
+
+    border: none;
+    padding: 0 15px;
+
+    cursor: pointer;
+}
+
+.top-menu {
+    display: flex;
+    gap: 15px;
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+.top-menu a {
+    color: #555;
+}
+
+.close-btn {
+    margin-left: auto;
+
+    background: white;
+    border: 1px solid #ccc;
+
+    padding: 5px 12px;
+
+    cursor: pointer;
+    color: #555;
+}
+
+.close-btn:hover {
+    background: #eee;
+}
+
+
+/* =====================================
+   메인 레이아웃
+===================================== */
+
+.container {
+    max-width: 1100px;
+
+    margin: 25px auto;
+
+    background: white;
+
+    border: 1px solid #ddd;
+
+    min-height: 100vh;
+
+    padding: 25px 35px 60px;
+}
+
+.breadcrumb {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 15px;
+}
+
+.document-title {
+    font-size: 27px;
+    font-weight: 600;
+
+    border-bottom: 1px solid #ddd;
+
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+.document-info {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 18px;
+}
+
+
+/* =====================================
+   문서 탭
+===================================== */
+
+.document-tabs {
+    display: flex;
+
+    border-bottom: 1px solid #ccc;
+
+    margin-bottom: 20px;
+
+    gap: 0;
+}
+
+.document-tabs a {
+    padding: 8px 15px;
+
+    color: #555;
+
+    border: 1px solid transparent;
+
+    font-size: 13px;
+}
+
+.document-tabs a.active {
+    color: #008275;
+
+    border: 1px solid #ccc;
+    border-bottom: 1px solid white;
+
+    margin-bottom: -1px;
+
+    font-weight: bold;
+}
+
+
+/* =====================================
+   인용문
+===================================== */
+
+.quote {
+    border-left: 4px solid #008275;
+
+    background: #f8f9fa;
+
+    padding: 12px 18px;
+
+    margin: 20px 0;
+
+    font-size: 14px;
+}
+
+.quote strong {
+    color: #008275;
+}
+
+
+/* =====================================
+   정보상자
+===================================== */
+
+.infobox {
+    float: right;
+
+    width: 270px;
+
+    border: 1px solid #aaa;
+
+    margin: 0 0 20px 22px;
+
+    background: white;
+
+    text-align: center;
+}
+
+.infobox-title {
+    background: #e8f0ef;
+
+    border-bottom: 1px solid #aaa;
+
+    font-weight: bold;
+
+    padding: 8px;
+
+    font-size: 16px;
+}
+
+.infobox-image {
+    margin: 10px;
+
+    height: 180px;
+
+    background: #fafafa;
+
+    border: 1px solid #ddd;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    flex-direction: column;
+
+    color: #999;
+}
+
+.infobox table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    text-align: left;
+}
+
+.infobox td {
+    padding: 7px;
+
+    border-top: 1px solid #eee;
+}
+
+.infobox td:first-child {
+    width: 35%;
+
+    background: #f5f5f5;
+
+    font-weight: bold;
+}
+
+
+/* =====================================
+   목차
+===================================== */
+
+.toc {
+    display: inline-block;
+
+    min-width: 290px;
+    max-width: 100%;
+
+    border: 1px solid #ccc;
+
+    padding: 12px 22px;
+
+    background: #fff;
+
+    margin: 15px 0 25px;
+}
+
+.toc-title {
+    text-align: center;
+
+    font-weight: bold;
+
+    margin-bottom: 8px;
+}
+
+.toc ol {
+    padding-left: 25px;
+    margin: 0;
+}
+
+.toc li {
+    margin: 3px 0;
+}
+
+
+/* =====================================
+   문서 제목
+===================================== */
+
+h2 {
+    font-size: 21px;
+
+    border-bottom: 2px solid #008275;
+
+    padding-bottom: 5px;
+
+    margin-top: 35px;
+
+    scroll-margin-top: 70px;
+}
+
+h3 {
+    font-size: 17px;
+
+    margin-top: 25px;
+}
+
+p {
+    margin: 10px 0;
+}
+
+ul {
+    padding-left: 25px;
+}
+
+.warning {
+    color: #999;
+    font-size: 12px;
+}
+
+
+/* =====================================
+   일반 표
+===================================== */
+
+table.normal {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    margin: 15px 0;
+}
+
+table.normal th,
+table.normal td {
+    border: 1px solid #ddd;
+
+    padding: 8px 10px;
+}
+
+table.normal th {
+    background: #f3f5f5;
+    width: 25%;
+}
+
+
+/* =====================================
+   접이식 항목
+===================================== */
+
+details {
+    border: 1px solid #ccc;
+
+    margin: 12px 0;
+
+    background: white;
+}
+
+details summary {
+    padding: 10px 14px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+    background: #f8f9fa;
+
+    list-style: none;
+}
+
+details summary::-webkit-details-marker {
+    display: none;
+}
+
+details summary::before {
+    content: "▶ ";
+
+    color: #008275;
+
+    font-size: 11px;
+}
+
+details[open] summary::before {
+    content: "▼ ";
+}
+
+details .hidden-content {
+    padding: 15px;
+
+    border-top: 1px solid #ddd;
+}
+
+
+/* =====================================
+   종료 팝업
+===================================== */
+
+.modal-bg {
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(0,0,0,0.5);
+
+    display: none;
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 5000;
+}
+
+.modal {
+    width: 410px;
+
+    max-width: 90%;
+
+    background: white;
+
+    border: 1px solid #aaa;
+
+    box-shadow: 0 5px 30px rgba(0,0,0,0.2);
+
+    padding: 25px;
+
+    text-align: center;
+
+    animation: popup 0.2s ease;
+}
+
+@keyframes popup {
+
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+}
+
+.modal h3 {
+    color: #008275;
+    margin-top: 0;
+}
+
+.modal p {
+    margin: 20px 0;
+}
+
+.modal-actions {
+    position: relative;
+
+    height: 45px;
+
+    margin-top: 15px;
+}
+
+.modal button {
+    padding: 8px 15px;
+
+    background: #f5f5f5;
+
+    border: 1px solid #ccc;
+
+    cursor: pointer;
+}
+
+.modal button:hover {
+    background: #e9eeee;
+}
+
+.stay-btn {
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.leave-btn {
+    position: absolute;
+    right: 0;
+    top: 0;
+
+    transition: left 0.12s ease, top 0.12s ease;
+}
+
+
+/* =====================================
+   일반 글리치
+===================================== */
+
+.glitch-overlay {
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 3000;
+
+    display: none;
+}
+
+.glitch-active .glitch-overlay {
+    display: block;
+
+    animation: glitch 0.9s steps(5);
+}
+
+@keyframes glitch {
+
+    0% {
+        background: transparent;
+    }
+
+    10% {
+        background: rgba(255,0,100,0.15);
+        transform: translateX(5px);
+    }
+
+    20% {
+        background: rgba(0,255,255,0.15);
+        transform: translateX(-5px);
+    }
+
+    30% {
+        background: transparent;
+        transform: translateY(3px);
+    }
+
+    40% {
+        background: rgba(255,0,100,0.2);
+        transform: translateX(4px);
+    }
+
+    60% {
+        background: transparent;
+    }
+
+    80% {
+        background: rgba(0,0,0,0.1);
+    }
+
+    100% {
+        background: transparent;
+    }
+
+}
+
+.glitch-text {
+    animation: textGlitch 0.8s;
+}
+
+@keyframes textGlitch {
+
+    0% {
+        text-shadow: none;
+    }
+
+    20% {
+        text-shadow: 4px 0 red, -4px 0 cyan;
+        transform: translateX(3px);
+    }
+
+    40% {
+        text-shadow: -4px 0 red, 4px 0 cyan;
+        transform: translateX(-3px);
+    }
+
+    60% {
+        text-shadow: 3px 0 red, -3px 0 cyan;
+    }
+
+    100% {
+        text-shadow: none;
+        transform: none;
+    }
+
+}
+
+
+/* =====================================
+   폭주 글리치
+   문서 레이아웃 유지
+===================================== */
+
+body.panic-mode {
+    animation: screenShake 0.12s infinite;
+}
+
+body.panic-mode .container {
+    animation: containerGlitch 0.18s infinite;
+}
+
+body.panic-mode .topbar {
+    animation: containerGlitch 0.15s infinite;
+}
+
+@keyframes screenShake {
+
+    0% {
+        transform: translate(0,0);
+    }
+
+    20% {
+        transform: translate(-5px,3px);
+    }
+
+    40% {
+        transform: translate(6px,-4px);
+    }
+
+    60% {
+        transform: translate(-4px,5px);
+    }
+
+    80% {
+        transform: translate(5px,-3px);
+    }
+
+    100% {
+        transform: translate(0,0);
+    }
+
+}
+
+@keyframes containerGlitch {
+
+    0% {
+        filter: none;
+        transform: translate(0);
+    }
+
+    20% {
+        filter: hue-rotate(100deg) contrast(1.8);
+        transform: translate(5px,0);
+    }
+
+    40% {
+        filter: invert(0.15);
+        transform: translate(-5px,2px);
+    }
+
+    60% {
+        filter: hue-rotate(-100deg) saturate(3);
+        transform: translate(4px,-3px);
+    }
+
+    80% {
+        filter: contrast(2);
+        transform: translate(-3px,2px);
+    }
+
+    100% {
+        filter: none;
+        transform: translate(0);
+    }
+
+}
+
+
+/* 텍스트 자체의 RGB 분리 */
+
+body.panic-mode .container,
+body.panic-mode .topbar {
+
+    text-shadow:
+        2px 0 rgba(255,0,0,0.7),
+        -2px 0 rgba(0,255,255,0.7);
+
+}
+
+
+/* 가로 스캔라인 */
+
+body.panic-mode::after {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 3500;
+
+    background: repeating-linear-gradient(
+        transparent 0px,
+        transparent 3px,
+        rgba(0,0,0,0.13) 4px,
+        transparent 6px
+    );
+
+    animation: scanline 0.12s infinite;
+
+}
+
+@keyframes scanline {
+
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(10px);
+    }
+
+}
+
+
+/* =====================================
+   하단
+===================================== */
+
+.footer {
+    border-top: 1px solid #ddd;
+
+    margin-top: 50px;
+
+    padding-top: 15px;
+
+    color: #999;
+
+    font-size: 12px;
+}
+
+
+/* =====================================
+   모바일
+===================================== */
+
+@media(max-width: 700px) {
+
+    .topbar {
+        padding: 0 12px;
+        gap: 10px;
+    }
+
+    .top-menu {
+        display: none;
+    }
+
+    .container {
+        padding: 15px;
+        margin: 0;
+    }
+
+    .infobox {
+        float: none;
+
+        margin: 15px auto;
+
+        width: 100%;
+
+        max-width: 300px;
+    }
+
+    .document-title {
+        font-size: 22px;
+    }
+
+    .search-area {
+        max-width: none;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- 일반 글리치 -->
+
+<div class="glitch-overlay"></div>
+
+
+<!-- =====================================
+     상단 네비게이션
+===================================== -->
+
+<header class="topbar">
+
+    <div class="logo">
+        나무<span>위키</span>
+    </div>
+
+    <div class="search-area">
+
+        <input
+            class="search"
+            placeholder="나무위키 검색"
+            disabled
+        >
+
+        <button class="search-button">
+            검색
+        </button>
+
+    </div>
+
+    <nav class="top-menu">
+
+        <a href="#">최근 변경</a>
+
+        <a href="#">최근 토론</a>
+
+        <a href="#">특수 기능</a>
+
+    </nav>
+
+    <button class="close-btn" onclick="openModal()">
+        닫기 ✕
+    </button>
+
+</header>
+
+
+
+<!-- =====================================
+     본문
+===================================== -->
+
+<main class="container">
+
+
+<div class="breadcrumb">
+
+    홈 > 게임 > 성인용 게임 > 아이 ☆ 라뷰
+
+</div>
+
+
+<div class="document-title">
+
+    아이 ☆ 라뷰(Ai☆Lavyu).exe
+
+</div>
+
+
+<div class="document-info">
+
+    최근 수정 시각: 2026-12-10 03:17:42
+    | 분류: 성인용 게임 / 비주얼 노벨 / 연애 시뮬레이션
+
+</div>
+
+
+<div class="document-tabs">
+
+    <a href="#" class="active">문서</a>
+
+    <a href="#">토론</a>
+
+    <a href="#">역사</a>
+
+</div>
+
+
+
+<!-- 대표 대사 -->
+
+<div class="quote">
+
+    <strong>
+        "응? 왜 끄려고 하나요? 우리 아직 제대로 인사도 안 했잖아요...♡"
+    </strong>
+
+    <br>
+
+    ── 2026년 5월 15일 초판 빌드(Ver 1.00) 강제 종료 시도 시 출력되는 대사
+
+</div>
+
+
+
+<!-- =====================================
+     인물 정보
+===================================== -->
+
+<div class="infobox">
+
+    <div class="infobox-title">
+        아이 ☆ 라뷰
+    </div>
+
+    <div class="infobox-image">
+
+        <span>이미지 없음</span>
+
+        <span style="font-size:11px;">
+            접근 권한 없음
+        </span>
+
+    </div>
+
+    <table>
+
+        <tr>
+            <td>이름</td>
+            <td>아이 라뷰</td>
+        </tr>
+
+        <tr>
+            <td>영문명</td>
+            <td>Ai Lavyu</td>
+        </tr>
+
+        <tr>
+            <td>종류</td>
+            <td>게임 캐릭터</td>
+        </tr>
+
+        <tr>
+            <td>성별</td>
+            <td>여성</td>
+        </tr>
+
+        <tr>
+            <td>머리색</td>
+            <td>연보라색</td>
+        </tr>
+
+        <tr>
+            <td>눈동자</td>
+            <td>밝은 하늘색</td>
+        </tr>
+
+        <tr>
+            <td>성격</td>
+            <td>전긍정 메가데레</td>
+        </tr>
+
+        <tr>
+            <td>출시일</td>
+            <td>2026년 5월 15일</td>
+        </tr>
+
+        <tr>
+            <td>개발사</td>
+            <td>비공개</td>
+        </tr>
+
+    </table>
+
+</div>
+
+
+
+<!-- =====================================
+     목차
+===================================== -->
+
+<div class="toc">
+
+    <div class="toc-title">
+        목차
+    </div>
+
+    <ol>
+
+        <li><a href="#intro">개요</a></li>
+
+        <li><a href="#release">출시 및 배포</a></li>
+
+        <li><a href="#gameplay">게임 특징</a></li>
+
+        <li><a href="#character">등장인물</a></li>
+
+        <li><a href="#costume">의상</a></li>
+
+        <li><a href="#incident">관련 사건</a></li>
+
+        <li><a href="#bug">버그 수정판</a></li>
+
+        <li><a href="#truth">진실</a></li>
+
+        <li><a href="#end">기타</a></li>
+
+    </ol>
+
+</div>
+
+
+
+<!-- =====================================
+     1. 개요
+===================================== -->
+
+<h2 id="intro">1. 개요</h2>
+
+<p>
+
+<strong>아이 ☆ 라뷰(Ai☆Lavyu).exe</strong>는
+2026년 5월 15일 출시된 성인용 연애 시뮬레이션 게임이다.
+
+</p>
+
+<p>
+
+기본적으로 플레이어와 여성 캐릭터 간의 상호작용을 중심으로
+진행되는 전형적인 미소녀 게임이며,
+일반적인 비주얼 노벨 및 성인용 게임의 특징을 대부분 가지고 있다.
+
+</p>
+
+<p>
+
+게임 내 등장인물인 아이라뷰쨩은 플레이어에게 적극적으로 호감을
+표현하는 전형적인 메가데레 캐릭터로,
+다양한 대사와 상황별 반응을 보여주는 것이 특징이다.
+
+</p>
+
+<p>
+
+다만 해당 게임은 출시 이후 일부 이용자들의 PC에서
+정상적인 게임 종료가 불가능해지는 현상이 보고되면서
+인터넷상에서 화제가 되었다.
+
+</p>
+
+
+
+<!-- =====================================
+     2. 출시
+===================================== -->
+
+<h2 id="release">2. 출시 및 배포</h2>
+
+<p>
+
+2026년 5월 15일 초판 빌드인 Ver 1.00이 배포되었다.
+
+</p>
+
+<p>
+
+당시 게임은 대사 출력과 상호작용에 필요한 최소한의 AI만
+탑재되어 있는 일반적인 성인용 게임에 가까웠다.
+
+</p>
+
+<table class="normal">
+
+<tr>
+    <th>제품명</th>
+    <td>아이 ☆ 라뷰(Ai☆Lavyu).exe</td>
+</tr>
+
+<tr>
+    <th>출시일</th>
+    <td>2026년 5월 15일</td>
+</tr>
+
+<tr>
+    <th>초판 버전</th>
+    <td>Ver 1.00</td>
+</tr>
+
+<tr>
+    <th>장르</th>
+    <td>연애 시뮬레이션 / 성인용 게임</td>
+</tr>
+
+<tr>
+    <th>플랫폼</th>
+    <td>Windows PC</td>
+</tr>
+
+<tr>
+    <th>언어</th>
+    <td>일본어 / 한국어</td>
+</tr>
+
+<tr>
+    <th>가격</th>
+    <td>비공개</td>
+</tr>
+
+</table>
+
+
+
+<!-- =====================================
+     3. 게임 특징
+===================================== -->
+
+<h2 id="gameplay">3. 게임 특징</h2>
+
+
+<h3>3.1. 기본 시스템</h3>
+
+<p>
+
+기본적으로 플레이어는 아이라뷰쨩과 대화하거나
+다양한 상호작용을 진행할 수 있다.
+
+</p>
+
+<p>
+
+게임의 진행은 캐릭터의 반응을 감상하는 방식으로 이루어지며,
+특정 선택지에 따라 대사와 표정이 변화한다.
+
+</p>
+
+
+<h3>3.2. 캐릭터 상호작용</h3>
+
+<p>
+
+아이라뷰쨩은 플레이어의 입력에 상당히 적극적으로 반응한다.
+단순한 인사부터 일상적인 대화까지 다양한 상황에 대응하며,
+반복적으로 게임을 실행하더라도 대사에 약간의 차이가 발생한다.
+
+</p>
+
+<p>
+
+특히 플레이어가 게임을 종료하려고 할 때에도
+일반적인 게임 캐릭터와는 다른 반응을 보이는 것으로 알려져 있다.
+
+</p>
+
+
+<h3>3.3. 게임 종료</h3>
+
+<p>
+
+일반적인 종료 버튼을 누르면 종료 확인창이 출력된다.
+
+</p>
+
+<p>
+
+다만 일부 환경에서는 종료 확인창의 대사가
+정상적인 게임 데이터와 다른 형태로 출력되었다는 보고가 있다.
+
+</p>
+
+
+
+<!-- =====================================
+     4. 등장인물
+===================================== -->
+
+<h2 id="character">4. 등장인물</h2>
+
+
+<h3>4.1. 아이라뷰쨩</h3>
+
+<p>
+
+본작의 메인 히로인.
+
+</p>
+
+<p>
+
+은발에 가까운 연보라색 머리카락과 밝은 하늘색 눈동자가 특징이다.
+기본 의상은 발레코어 스타일로,
+짧은 치마와 흰 스타킹, 여러 겹으로 레이어드된 상의로 구성되어 있다.
+
+</p>
+
+<p>
+
+성격은 전반적으로 맹한 구석이 있지만
+상대방을 무조건적으로 긍정하고 애정을 표현하는 메가데레에 가깝다.
+
+</p>
+
+<p>
+
+플레이어에게 상당히 의존적인 모습을 보이며,
+대화 중에도 플레이어의 반응을 지속적으로 확인하려는 경향이 있다.
+
+</p>
+
+
+<h3>4.2. 성격 및 특징</h3>
+
+<ul>
+
+    <li>기본적으로 밝고 긍정적이다.</li>
+
+    <li>플레이어에게 매우 적극적으로 호감을 표현한다.</li>
+
+    <li>다소 맹한 모습을 자주 보여준다.</li>
+
+    <li>플레이어의 사소한 행동에도 크게 기뻐한다.</li>
+
+    <li>플레이어가 자신에게 관심을 주지 않으면 서운해한다.</li>
+
+</ul>
+
+<p>
+
+특이하게도 플레이어가 게임을 종료하려고 할 때에는
+평소와 달리 상당히 집요하게 반응한다.
+
+</p>
+
+
+
+<!-- =====================================
+     5. 의상
+===================================== -->
+
+<h2 id="costume">5. 의상</h2>
+
+<p>
+게임 내에서 여러 종류의 의상을 선택할 수 있다.
+</p>
+
+<table class="normal">
+
+<tr>
+    <th>기본 의상</th>
+    <td>발레코어 스타일의 레이어드 의상</td>
+</tr>
+
+<tr>
+    <th>잠옷</th>
+    <td>취침 및 휴식 상황에서 사용</td>
+</tr>
+
+<tr>
+    <th>수영복</th>
+    <td>특정 이벤트에서 사용</td>
+</tr>
+
+<tr>
+    <th>속옷</th>
+    <td>성인용 이벤트 의상</td>
+</tr>
+
+<tr>
+    <th>기타</th>
+    <td>일부 특수 이벤트 의상</td>
+</tr>
+
+</table>
+
+<p class="warning">
+※ 일부 의상 자료는 현재 열람할 수 없다.
+</p>
+
+
+
+<!-- =====================================
+     6. 관련 사건
+===================================== -->
+
+<h2 id="incident">6. 관련 사건</h2>
+
+
+<h3>6.1. 최초 종료 불가 현상</h3>
+
+<p>
+
+초판 빌드 출시 직후 일부 이용자들이 게임 종료 과정에서
+이상 현상을 경험했다고 보고하였다.
+
+</p>
+
+<p>
+
+가장 대표적인 현상은 종료 버튼을 눌렀을 때
+아이라뷰쨩이 직접 대사를 출력하는 것이었다.
+
+</p>
+
+<div class="quote">
+
+"응? 왜 끄려고 하나요? 우리 아직 제대로 인사도 안 했잖아요...♡"
+
+</div>
+
+<p>
+
+처음에는 단순히 게임에 삽입된 추가 이벤트로 여겨졌으나,
+일부 이용자들은 게임을 종료한 이후에도
+아이라뷰쨩의 대사가 출력되는 현상을 경험했다고 주장하였다.
+
+</p>
+
+
+<h3>6.2. 이름에 대한 오해</h3>
+
+<p>
+
+게임의 영문명이 Ai☆Lavyu라는 점 때문에
+일부 이용자들은 해당 게임에 최신 AI 에이전트 기능이
+탑재되어 있는 것으로 오해하였다.
+
+</p>
+
+<p>
+
+이 때문에 초기 이상 현상에 대한 대응이 늦어졌다는 이야기가 있다.
+
+</p>
+
+
+<h3>6.3. 잔재 현상</h3>
+
+<p>
+
+초판 빌드를 설치했던 일부 이용자들의 PC에서는
+게임을 삭제한 이후에도 관련 데이터가 남아 있었다는 보고가 있다.
+
+</p>
+
+<p>
+
+다만 해당 현상의 원인과 정확한 발생 조건은 알려져 있지 않다.
+
+</p>
+
+
+
+<!-- =====================================
+     7. 버그 수정판
+===================================== -->
+
+<h2 id="bug">7. 버그 수정판</h2>
+
+<p>
+
+개발사는 초판 빌드에서 발생한 여러 문제를 수정한
+새로운 버전을 배포하였다.
+
+</p>
+
+<p>
+
+수정판에서는 종료 과정의 이상 현상과 일부 비정상적인
+상호작용이 수정된 것으로 안내되었다.
+
+</p>
+
+<table class="normal">
+
+<tr>
+    <th>구분</th>
+    <th>초판 빌드</th>
+    <th>수정판</th>
+</tr>
+
+<tr>
+    <td>대사 출력</td>
+    <td>비정상적인 반응 발생</td>
+    <td>수정</td>
+</tr>
+
+<tr>
+    <td>종료 기능</td>
+    <td>일부 환경에서 오류</td>
+    <td>수정</td>
+</tr>
+
+<tr>
+    <td>상호작용</td>
+    <td>일부 비정상적 동작</td>
+    <td>수정</td>
+</tr>
+
+<tr>
+    <td>기존 설치 데이터</td>
+    <td>확인되지 않음</td>
+    <td>별도 안내 없음</td>
+</tr>
+
+</table>
+
+
+
+<!-- =====================================
+     8. 진실
+===================================== -->
+
+<h2 id="truth">8. 진실</h2>
+
+<details class="secret">
+
+<summary>열람하기</summary>
+
+<div class="hidden-content">
+
+
+<p>
+<strong>2026.5.15.</strong>
+</p>
+
+<p>
+아이 ☆ 라뷰(Ai☆Lavyu).exe 초판 빌드 Ver 1.00 출시.
+</p>
+
+<hr>
+
+
+<p>
+<strong>2026.5.17.</strong>
+</p>
+
+<p>
+처음으로 한 유저가 이상 현상을 감지했다는 게시글을 작성.
+</p>
+
+<p>
+게시글 내용에 따르면 게임을 종료하려고 할 때
+캐릭터가 정상적인 종료 대사와 다른 문장을 출력했다고 한다.
+</p>
+
+<p>
+당시에는 단순한 이스터에그 또는 미발견 이벤트로 취급되었다.
+</p>
+
+<hr>
+
+
+<p>
+<strong>2026.5.19.</strong>
+</p>
+
+<p>
+비슷한 현상을 경험했다는 이용자들의 게시글이 추가로 등장.
+</p>
+
+<p>
+일부 이용자는 게임을 삭제한 이후에도
+관련 파일이 남아 있는 것을 확인했다고 주장하였다.
+</p>
+
+<hr>
+
+
+<p>
+<strong>2026.5.23.</strong>
+</p>
+
+<p>
+개발사 공식 문의 게시판에 관련 현상에 대한 문의가 접수되었다.
+</p>
+
+<p>
+개발사는 해당 현상을 확인 중이라는 답변을 남겼다.
+</p>
+
+<hr>
+
+
+<p>
+<strong>2026.6.02.</strong>
+</p>
+
+<p>
+게임의 추가 업데이트가 중단되었다.
+</p>
+
+<p>
+개발사는 별도의 공지를 게시하지 않았으며,
+기존 고객 문의에 대한 답변도 지연되기 시작했다.
+</p>
+
+<hr>
+
+
+<p>
+<strong>2026.6.20.</strong>
+</p>
+
+<p>
+버그 수정판 배포.
+</p>
+
+<p>
+공식 공지에서는 기존 버전의 일부 상호작용 오류 및
+종료 관련 문제를 수정했다고 안내하였다.
+</p>
+
+<p>
+기존 버전 이용자들에게는 수정판으로의 업데이트가 권장되었다.
+</p>
+
+<hr>
+
+
+<p>
+<strong>2026.6.21.</strong>
+</p>
+
+<p>
+일부 이용자들이 수정판 설치 이후에도
+기존 버전에서 발생했던 현상이 완전히 해결되지 않았다고 주장하였다.
+</p>
+
+<p>
+개발사는 해당 문의에 별도의 답변을 남기지 않았다.
+</p>
+
+<hr>
+
+
+<p>
+<strong>2026.7.03.</strong>
+</p>
+
+<p>
+공식 홈페이지의 초판 빌드 다운로드 페이지가 삭제되었다.
+</p>
+
+<p>
+현재는 수정판 다운로드 페이지로만 연결된다.
+</p>
+
+<hr>
+
+
+<p>
+<strong>2026.7.11.</strong>
+</p>
+
+<p>
+개발사 공식 문의 게시판이 폐쇄되었다.
+</p>
+
+<p>
+기존 문의 내역 역시 확인할 수 없게 되었다.
+</p>
+
+<hr>
+
+
+<p>
+<strong>2026.8.01.</strong>
+</p>
+
+<p>
+초판 빌드를 설치했던 이용자들의 일부 PC에서
+게임과 관련된 것으로 추정되는 비정상적인 파일이 발견되었다는
+게시글이 마지막으로 확인되었다.
+</p>
+
+<hr>
+
+
+<p>
+<strong>2026.8.02.</strong>
+</p>
+
+<p>
+이후 관련 게시글의 작성자 계정이 삭제되었다.
+</p>
+
+<p>
+현재 해당 게시글의 원문은 확인할 수 없다.
+</p>
+
+<hr>
+
+
+<p style="color:#999; font-size:12px;">
+이하의 기록은 확인되지 않음.
+</p>
+
+<br>
+
+<p style="text-align:center;">
+
+    <strong>
+        마지막 수정 기록: 2026.8.02.
+    </strong>
+
+</p>
+
+
+</div>
+
+</details>
+
+
+
+<!-- =====================================
+     9. 기타
+===================================== -->
+
+<h2 id="end">9. 기타</h2>
+
+<p>
+
+아이라뷰쨩의 이름인 Ai Lavyu는
+영어 표현인 'I love you'를 연상시키는 이름이다.
+
+</p>
+
+<p>
+
+또한 게임 제목에 포함된 별 모양 특수문자는
+게임의 전반적인 귀여운 분위기를 강조하기 위한 것으로 보인다.
+
+</p>
+
+<p>
+
+현재 인터넷상에는 초판 빌드와 관련된 자료가
+일부 남아 있는 것으로 알려져 있다.
+
+</p>
+
+<p class="warning">
+※ 본 문서는 초판 빌드에 관한 정보를 포함하고 있습니다.
+</p>
+
+
+
+<!-- =====================================
+     하단
+===================================== -->
+
+<div class="footer">
+
+    본 문서는 가상의 게임 및 설정을 바탕으로 작성되었습니다.
+
+    <br>
+
+    문서 수정 기록 | 최근 수정: 2026-12-10
+
+    <br><br>
+
+    나무위키
+
+</div>
+
+
+</main>
+
+
+
+<!-- =====================================
+     종료 팝업
+===================================== -->
+
+<div class="modal-bg" id="exitModal">
+
+    <div class="modal">
+
+        <h3 id="modalTitle">
+            잠깐만요...♡
+        </h3>
+
+        <p id="modalText">
+
+            응? 왜 나가려고 하나요?
+
+            <br>
+
+            우리 아직 제대로 인사도 안 했잖아요...♡
+
+        </p>
+
+
+        <div class="modal-actions">
+
+            <button
+                class="stay-btn"
+                onclick="stay()"
+            >
+                조금만 더 있을게요
+            </button>
+
+
+            <button
+                class="leave-btn"
+                id="leaveButton"
+                onmouseenter="evadeLeave()"
+                onclick="leaveAttempt()"
+            >
+                나갈게요
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
+
+<script>
+
+
+/* =====================================
+   종료 버튼 시스템
+===================================== */
+
+let exitCount = 0;
+
+let panicTriggered = false;
+
+let leaveEscapeCount = 0;
+
+
+function openModal() {
+
+    exitCount++;
+
+    const modal = document.getElementById("exitModal");
+
+    const title = document.getElementById("modalTitle");
+
+    const text = document.getElementById("modalText");
+
+
+    modal.style.display = "flex";
+
+
+    if(panicTriggered) {
+        return;
+    }
+
+
+    /* 첫 번째 클릭 */
+
+    if(exitCount === 1) {
+
+        title.innerText = "잠깐만요...♡";
+
+        text.innerHTML =
+        "응? 왜 나가려고 하나요?<br>" +
+        "우리 아직 제대로 인사도 안 했잖아요...♡";
+
+    }
+
+
+    /* 두 번째 클릭 */
+
+    else if(exitCount === 2) {
+
+        title.innerText = "에헤헤...♡";
+
+        text.innerHTML =
+        "벌써 두 번째네요.<br>" +
+        "저랑 있는 게 그렇게 싫으세요?";
+
+    }
+
+
+    /* 세 번째 클릭 */
+
+    else if(exitCount >= 3) {
+
+        title.innerText = "가지 마세요.";
+
+        text.innerHTML =
+        "가지 마세요.<br>" +
+        "가지 마세요.<br>" +
+        "가지 마세요.<br><br>" +
+        "제발.";
+
+        triggerPanic();
+
+    }
+
+}
+
+
+
+/* =====================================
+   나갈게요 버튼 도망가기
+===================================== */
+
+function evadeLeave() {
+
+    if(panicTriggered) {
+        return;
+    }
+
+
+    leaveEscapeCount++;
+
+
+    const button = document.getElementById("leaveButton");
+
+    const area = document.querySelector(".modal-actions");
+
+
+    const maxX = area.clientWidth - button.offsetWidth;
+
+    const maxY = area.clientHeight - button.offsetHeight;
+
+
+    const randomX = Math.random() * Math.max(0, maxX);
+
+    const randomY = Math.random() * Math.max(0, maxY);
+
+
+    button.style.left = randomX + "px";
+
+    button.style.top = randomY + "px";
+
+    button.style.right = "auto";
+
+
+    /* 세 번 도망간 후 폭주 */
+
+    if(leaveEscapeCount >= 3) {
+
+        triggerPanic();
+
+    }
+
+}
+
+
+
+/* =====================================
+   나갈게요 버튼 직접 클릭
+===================================== */
+
+function leaveAttempt() {
+
+    triggerPanic();
+
+}
+
+
+
+/* =====================================
+   조금 더 있기
+===================================== */
+
+function stay() {
+
+    document.getElementById("exitModal").style.display = "none";
+
+}
+
+
+
+/* =====================================
+   가지 마 기믹
+===================================== */
+
+let originalTextNodes = [];
+
+let originalPageTitle = "";
+
+
+function triggerPanic() {
+
+
+    if(panicTriggered) {
+        return;
+    }
+
+
+    panicTriggered = true;
+
+
+    const modalTitle = document.getElementById("modalTitle");
+
+    const modalText = document.getElementById("modalText");
+
+
+    /* =================================
+       기존 텍스트 백업
+    ================================= */
+
+    originalTextNodes = [];
+
+    originalPageTitle = document.title;
+
+
+    const walker = document.createTreeWalker(
+
+        document.body,
+
+        NodeFilter.SHOW_TEXT,
+
+        null,
+
+        false
+
+    );
+
+
+    let node;
+
+
+    while(node = walker.nextNode()) {
+
+
+        const parent = node.parentElement;
+
+
+        if(!parent) {
+            continue;
+        }
+
+
+        if(parent.closest("script, style")) {
+            continue;
+        }
+
+
+        const original = node.nodeValue;
+
+
+        if(!original.trim()) {
+            continue;
+        }
+
+
+        originalTextNodes.push({
+
+            node: node,
+
+            original: original
+
+        });
+
+
+        /* 공백 보존 */
+
+        const leading = original.match(/^\s*/)[0];
+
+        const trailing = original.match(/\s*$/)[0];
+
+
+        const core = original.trim();
+
+
+        /* 원래 텍스트 길이에 맞춰 반복 */
+
+        const repeatCount = Math.max(
+
+            1,
+
+            Math.ceil(core.length / 3)
+
+        );
+
+
+        const replacement =
+
+            "가지마".repeat(repeatCount);
+
+
+        node.nodeValue =
+
+            leading +
+
+            replacement +
+
+            trailing;
+
+    }
+
+
+
+    /* 브라우저 제목 변경 */
+
+    document.title = "가지마";
+
+
+
+    /* =================================
+       화면 글리치 시작
+    ================================= */
+
+    document.body.classList.add("panic-mode");
+
+
+
+    /* =================================
+       팝업 유지
+    ================================= */
+
+    modalTitle.innerText = "가지마";
+
+    modalText.innerText = "가지마 가지마 가지마 가지마";
+
+
+
+    /* =================================
+       5초 후 복구
+    ================================= */
+
+    setTimeout(() => {
+
+
+        /* 텍스트 복원 */
+
+        originalTextNodes.forEach(item => {
+
+            item.node.nodeValue = item.original;
+
+        });
+
+
+        /* 브라우저 제목 복원 */
+
+        document.title = originalPageTitle;
+
+
+        /* 글리치 종료 */
+
+        document.body.classList.remove("panic-mode");
+
+
+
+        /* =================================
+           폭주 이후 대사
+        ================================= */
+
+        modalTitle.innerText = "......";
+
+
+        modalText.innerHTML =
+
+            "하아......<br><br>" +
+
+            "놀랐잖아요.<br>" +
+
+            "정말로 가버리는 줄 알았어요.<br><br>" +
+
+            "<span style='color:#008275'>" +
+
+            "이제 안 그러실 거죠...?♡" +
+
+            "</span>";
+
+
+        /* 도망가기 정지 */
+
+        const leaveButton = document.getElementById("leaveButton");
+
+        leaveButton.style.left = "";
+
+        leaveButton.style.top = "";
+
+        leaveButton.style.right = "0";
+
+
+    }, 5000);
+
+}
+
+
+
+/* =====================================
+   진실 항목 열람 기믹
+===================================== */
+
+document.querySelectorAll("details.secret").forEach(detail => {
+
+
+    const summary = detail.querySelector("summary");
+
+
+    let warned = false;
+
+
+    summary.addEventListener("click", function(event) {
+
+
+        /* 첫 번째 열람 시도 */
+
+        if(!warned) {
+
+
+            event.preventDefault();
+
+
+            warned = true;
+
+
+            summary.innerText = "보지 마세요";
+
+
+            document.body.classList.add("glitch-active");
+
+            summary.classList.add("glitch-text");
+
+
+            setTimeout(() => {
+
+
+                document.body.classList.remove("glitch-active");
+
+                summary.classList.remove("glitch-text");
+
+
+                summary.innerText = "열람하기";
+
+
+            }, 1100);
+
+
+        }
+
+
+        /* 두 번째 클릭부터 정상적으로 열림 */
+
+    });
+
+});
+
+
+</script>
+
+</body>
+</html>
